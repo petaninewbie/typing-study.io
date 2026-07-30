@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Belajar Informatika - Mengetik 10 Jari (Touch Typing)</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #0d9488;
+            --accent-light: #ccfbf1;
+            --accent-hover: #0f766e;
+            --secondary: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e1b4b 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            right: -50px;
+            bottom: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(13, 148, 136, 0.15);
+            border-radius: 50%;
+        }
+
+        .badge-header {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            max-width: 700px;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-item strong {
+            color: white;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.35rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent-light);
+        }
+
+        .section-title .icon {
+            background: var(--accent-light);
+            color: var(--accent);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Targets List */
+        .grid-targets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .target-item {
+            background: #f8fafc;
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .target-item h4 {
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .target-item p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* Topics Timeline/Cards */
+        .topic-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .topic-box:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.08);
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .topic-number {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .topic-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .topic-link:hover {
+            text-decoration: underline;
+        }
+
+        .topic-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .topic-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* Visual Keyboard Diagram */
+        .keyboard-wrapper {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .keyboard-title {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .kb-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .kb-key {
+            background: #334155;
+            color: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            min-width: 36px;
+            box-shadow: 0 2px 0 #0f172a;
+        }
+
+        .kb-key.home-key {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 2px 0 var(--accent-hover);
+        }
+
+        .kb-key.top-key {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 2px 0 #1d4ed8;
+        }
+
+        .kb-key.bottom-key {
+            background: #8b5cf6;
+            color: white;
+            box-shadow: 0 2px 0 #6d28d9;
+        }
+
+        .kb-key.space-key {
+            min-width: 220px;
+            background: #475569;
+        }
+
+        .kb-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            font-size: 0.8rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.92rem;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            text-align: left;
+            padding: 12px 15px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Deliverables Section */
+        .deliverable-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            background: #fafafa;
+        }
+
+        .deliverable-header {
+            background: #f1f5f9;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .deliverable-header h4 {
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .deliverable-badge {
+            background: #e2e8f0;
+            color: var(--primary);
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .deliverable-body {
+            padding: 20px;
+        }
+
+        /* App Mockup Visuals */
+        .app-mockup {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            font-family: monospace;
+        }
+
+        .mockup-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0f172a;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px 6px 0 0;
+            font-family: sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .mockup-content {
+            border: 1px solid #0f172a;
+            border-top: none;
+            padding: 20px;
+            border-radius: 0 0 6px 6px;
+            background: #f8fafc;
+        }
+
+        .progress-bar-bg {
+            background: #e2e8f0;
+            border-radius: 10px;
+            height: 12px;
+            width: 100%;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-bar-fill {
+            background: var(--accent);
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+            text-align: center;
+            font-family: sans-serif;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .stat-val {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .stat-lbl {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .cert-border {
+            border: 6px double var(--accent);
+            padding: 25px;
+            text-align: center;
+            background: #fffdfa;
+            border-radius: 8px;
+            font-family: sans-serif;
+        }
+
+        .cert-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cert-stamp {
+            display: inline-block;
+            border: 2px solid var(--success);
+            color: var(--success);
+            padding: 4px 15px;
+            font-weight: bold;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Activity Steps */
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .step-list li {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 20px;
+        }
+
+        .step-list li::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-weight: bold;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        /* Checklist Box */
+        .checklist-container {
+            background: #f8fafc;
+            border: 2px dashed var(--accent);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .checklist-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .checklist-item:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .checklist-item span {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* Redirect Button Section */
+        .siforgas-box {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 25px;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1);
+        }
+
+        .siforgas-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.4);
+        }
+
+        .siforgas-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.5);
+        }
+
+        .siforgas-btn.disabled {
+            background: #64748b;
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .img-instruction {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            .stat-grid { grid-template-columns: 1fr; }
+            .kb-key { padding: 6px 8px; font-size: 0.75rem; min-width: 26px; }
+            .kb-key.space-key { min-width: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header Section -->
+    <header>
+        <span class="badge-header">Mata Pelajaran Informatika</span>
+        <h1>Modul Belajar & Pembiasaan Mengetik 10 Jari</h1>
+        <p>Penguasaan Teknik <em>Touch Typing (Blind Typing)</em> Berbasis Platform TypingStudy untuk Meningkatkan Efisiensi & Akurasi Pengetikan Siswa.</p>
+        
+        <div class="meta-info">
+            <div class="meta-item">Topik: <strong>Mengetik 10 Jari (Lesson 1 - 5)</strong></div>
+            <div class="meta-item">Platform: <strong>typingstudy.com</strong></div>
+            <div class="meta-item">Target Akurasi: <strong>&ge; 90%</strong></div>
+            <div class="meta-item">Simulasi Link: <a href="https://www.typingstudy.com/id-indonesian-3/lesson/1" target="_blank" style="color: #38bdf8; text-decoration: none;">TypingStudy ID Lesson 1</a></div>
+        </div>
+    </header>
+
+    <!-- Target Output / Capaian -->
+    <div class="section-card">
+        <div class="section-title">
+            <div class="icon">1</div>
+            <h2>Target Capaian Output Siswa</h2>
+        </div>
+        <p style="margin-bottom: 15px; color: var(--text-muted);">Setelah menyelesaikan modul dan seluruh rangkaian latihan ini, siswa diharapkan mencapai 5 kompetensi utama berikut:</p>
+        
+        <div class="grid-targets">
+            <div class="target-item">
+                <h4>1. Posisi Rumah (Home Row)</h4>
+                <p>Fokus dan konsisten pada posisi awal jari (<code>ASDF</code> - <code>JKL;</code>) tanpa melihat keyboard (<em>blind typing</em>).</p>
+            </div>
+            <div class="target-item">
+                <h4>2. Jangkauan Baris Atas</h4>
+                <p>Mengembangkan jangkauan jari secara tepat ke baris atas (<code>QWERTY</code>) dan kembali ke tombol rumah.</p>
+            </div>
+            <div class="target-item">
+                <h4>3. Jangkauan Baris Bawah</h4>
+                <p>Mengembangkan kelenturan jangkauan jari ke baris bawah (<code>ZXCVB</code>) secara akurat.</p>
+            </div>
+            <div class="target-item">
+                <h4>4. Penggabungan & Akurasi</h4>
+                <p>Menggabungkan seluruh tombol huruf untuk mengetik kata & kalimat dengan penekanan pada akurasi minimal 90%.</p>
+            </div>
+            <div class="target-item">
+                <h4>5. Pengukuran Kecepatan WPM</h4>
+                <p>Simulasi dan pengukuran kecepatan mengetik konstan yang diukur dalam satuan WPM (<em>Words Per Minute</em>).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Peta Keyboard & Tata Letak Jari -->
+    <div class="section-card">
+        <div class="section-title">
+            <div class="icon">2</div>
+            <h2>Peta Visual Tombol Keyboard (Touch Typing Layout)</h2>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Panduan visual zona baris tombol keyboard. Selalu kembalikan jari utama ke baris rumah (<em>Home Row</em>) setelah menekan tombol atas atau bawah.</p>
+        
+        <div class="keyboard-wrapper">
+            <div class="keyboard-title">Visualisasi Zona Baris Tombol</div>
+            
+            <!-- Top Row -->
+            <div class="kb-row">
+                <div class="kb-key top-key">Q</div>
+                <div class="kb-key top-key">W</div>
+                <div class="kb-key top-key">E</div>
+                <div class="kb-key top-key">R</div>
+                <div class="kb-key top-key">T</div>
+                <div class="kb-key top-key">Y</div>
+                <div class="kb-key top-key">U</div>
+                <div class="kb-key top-key">I</div>
+                <div class="kb-key top-key">O</div>
+                <div class="kb-key top-key">P</div>
+            </div>
+
+            <!-- Home Row -->
+            <div class="kb-row">
+                <div class="kb-key home-key">A</div>
+                <div class="kb-key home-key">S</div>
+                <div class="kb-key home-key">D</div>
+                <div class="kb-key home-key">F</div>
+                <div class="kb-key home-key">G</div>
+                <div class="kb-key home-key">H</div>
+                <div class="kb-key home-key">J</div>
+                <div class="kb-key home-key">K</div>
+                <div class="kb-key home-key">L</div>
+                <div class="kb-key home-key">;</div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="kb-row">
+                <div class="kb-key bottom-key">Z</div>
+                <div class="kb-key bottom-key">X</div>
+                <div class="kb-key bottom-key">C</div>
+                <div class="kb-key bottom-key">V</div>
+                <div class="kb-key bottom-key">B</div>
+                <div class="kb-key bottom-key">N</div>
+                <div class="kb-key bottom-key">M</div>
+                <div class="kb-key bottom-key">,</div>
+                <div class="kb-key bottom-key">.</div>
+                <div class="kb-key bottom-key">/</div>
+            </div>
+
+            <!-- Spacebar -->
+            <div class="kb-row">
+                <div class="kb-key space-key">SPACEBAR (Ibu Jari)</div>
+            </div>
+
+            <div class="kb-legend">
+                <div class="legend-item"><div class="legend-color" style="background: var(--accent);"></div> Home Row (ASDF JKL;)</div>
+                <div class="legend-item"><div class="legend-color" style="background: #3b82f6;"></div> Top Row (QWERTY)</div>
+                <div class="legend-item"><div class="legend-color" style="background: #8b5cf6;"></div> Bottom Row (ZXCVB)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alur Topik Belajar -->
+    <div class="section-card">
+        <div class="section-title">
+            <div class="icon">3</div>
+            <h2>Alur Topik Pembelajaran TypingStudy</h2>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <span class="topic-number">Topik 01</span>
+                <a href="https://www.typingstudy.com/id-indonesian-3/lesson/1" target="_blank" class="topic-link">Buka Simulasi Lesson 1 &rarr;</a>
+            </div>
+            <h3 class="topic-title">Pengenalan Home Row Keys (Baris Rumah)</h3>
+            <p class="topic-desc">Melatih posisi dasar 10 jari. Jari tangan kiri memegang tombol <code>A S D F</code>, jari tangan kanan memegang <code>J K L ;</code>. Raba tonjolan kecil pada huruf <strong>F</strong> dan <strong>J</strong> untuk memastikannya tanpa melirik keyboard.</p>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <span class="topic-number">Topik 02</span>
+                <a href="https://www.typingstudy.com/id-indonesian-3/lesson/2" target="_blank" class="topic-link">Buka Simulasi Lesson 2 &rarr;</a>
+            </div>
+            <h3 class="topic-title">Latihan Top Row Keys (Baris Atas)</h3>
+            <p class="topic-desc">Melatih jangkauan jari dari baris rumah ke baris atas (<code>Q W E R T - Y U I O P</code>). Kunci utama: Setelah menekan huruf atas, jari harus kembali lagi ke tombol rumahnya.</p>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <span class="topic-number">Topik 03</span>
+                <a href="https://www.typingstudy.com/id-indonesian-3/lesson/3" target="_blank" class="topic-link">Buka Simulasi Lesson 3 &rarr;</a>
+            </div>
+            <h3 class="topic-title">Latihan Bottom Row Keys (Baris Bawah)</h3>
+            <p class="topic-desc">Melatih pergerakan jari ke arah bawah (<code>Z X C V B - N M , . /</code>). Melatih fleksibilitas otot jari dan memantapkan refleks mengetik tanpa bayangan visual keyboard.</p>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <span class="topic-number">Topik 04</span>
+                <a href="https://www.typingstudy.com/id-indonesian-3/lesson/1" target="_blank" class="topic-link">Buka Modul Akurasi &rarr;</a>
+            </div>
+            <h3 class="topic-title">Akurasi Mengetik Kata & Kalimat Singkat</h3>
+            <p class="topic-desc">Penggabungan seluruh tombol huruf. Fokus diprioritaskan pada ketepatan ketikan (minimal 90%) daripada kecepatan. Kecepatan akan terbentuk dengan sendirinya seiring akurasi yang membaik.</p>
+        </div>
+
+        <div class="topic-box">
+            <div class="topic-header">
+                <span class="topic-number">Topik 05</span>
+                <a href="https://www.typingstudy.com/id-indonesian-3/speedtest" target="_blank" class="topic-link">Buka Tes Kecepatan &rarr;</a>
+            </div>
+            <h3 class="topic-title">Tes Kecepatan Mengetik (WPM Speed Test)</h3>
+            <p class="topic-desc">Simulasi tes kecepatan mengetik konstan berdurasi 1 - 2 menit. Menghitung jumlah kata per menit (<em>Words Per Minute</em>) dan tingkat akurasi akhir.</p>
+        </div>
+    </div>
+
+    <!-- Indikator Penilaian Guru -->
+    <div class="section-card">
+        <div class="section-title">
+            <div class="icon">4</div>
+            <h2>Rubrik & Indikator Penilaian Guru</h2>
+        </div>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">No</th>
+                        <th style="width: 25%;">Indikator Penilaian</th>
+                        <th>Kriteria Penilaian & Deskripsi Rubrik</th>
+                        <th style="width: 15%;">Bobot Nilai</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td><strong>Observasi Teknis</strong></td>
+                        <td>Posisi 10 jari terpasang dengan benar pada tombol rumah (<code>ASDF</code> - <code>JKL;</code>). Postur tubuh dan posisi tangan rileks di atas meja.</td>
+                        <td><span style="background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 4px; font-weight: bold;">25%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td><strong>Blind Typing</strong></td>
+                        <td>Ketepatan pengetikan tanpa mengarahkan mata/pandangan ke papan tombol keyboard saat proses latihan berlangsung.</td>
+                        <td><span style="background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 4px; font-weight: bold;">25%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td><strong>Tingkat Akurasi</strong></td>
+                        <td>Persentase ketepatan hasil ketikan mencapai <strong>minimal 90%</strong> di setiap modul yang diselesaikan.</td>
+                        <td><span style="background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 4px; font-weight: bold;">30%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>4</strong></td>
+                        <td><strong>Kecepatan (WPM)</strong></td>
+                        <td>Kemampuan mencapai ritme mengetik konstan dan menghasilkan skor WPM yang stabil pada tes kecepatan akhir.</td>
+                        <td><span style="background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 4px; font-weight: bold;">20%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Aktivitas Siswa -->
+    <div class="section-card">
+        <div class="section-title">
+            <div class="icon">5</div>
+            <h2>Instruksi Aktivitas Siswa</h2>
+        </div>
+        
+        <ul class="step-list">
+            <li>
+                <strong>Persiapan Latihan:</strong> Buka situs resmi <a href="https://www.typingstudy.com/id-indonesian-3/lesson/1" target="_blank" style="color: var(--secondary); font-weight: 600;">TypingStudy Bahasa Indonesia</a>.
+            </li>
+            <li>
+                <strong>Penyelesaian Modul:</strong> Selesaikan latihan secara berurutan mulai dari Lesson 1 (Home Row), Top Row, hingga Bottom Row.
+            </li>
+            <li>
+                <strong>Menjaga Akurasi &ge; 90%:</strong> Pastikan nilai Akurasi pada laporan akhir tiap modul mencapai angka minimal 90%. Jika di bawah 90%, lakukan ulangi (*repeat*) sampai target tercapai.
+            </li>
+            <li>
+                <strong>Pengambilan Bukti Karya (Screenshot):</strong> Ambil *screenshot* pada layar hasil setiap modul (total 5 buah tangkapan layar) seperti contoh di bawah ini.
+            </li>
+            <li>
+                <strong>Pengumpulan Laporan:</strong> Lampirkan kelima bukti *screenshot* ke dalam lembar tugas ini / LMS sekolah.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Bukti Karya Siswa beserta Contoh Real Visual Mockup -->
+    <div class="section-card">
+        <div class="section-title">
+            <div class="icon">6</div>
+            <h2>Bukti Karya Siswa (Contoh Gambar Real & Format Laporan)</h2>
+        </div>
+        <p style="margin-bottom: 20px; color: var(--text-muted);">Berikut adalah panduan visual contoh nyata (*screenshot/mockup*) yang harus dilampirkan oleh siswa agar tidak bingung saat mengumpulkan tugas:</p>
+
+        <!-- Bukti 1 -->
+        <div class="deliverable-card">
+            <div class="deliverable-header">
+                <h4>Bukti Karya 1: Tangkapan Layar Progress Modul Home Row Keys</h4>
+                <span class="deliverable-badge">Screenshot #1</span>
+            </div>
+            <div class="deliverable-body">
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">Menampilkan laporan hasil penyelesaian latihan posisi tombol rumah (A S D F J K L ;).</p>
+                
+                <div class="app-mockup">
+                    <div class="mockup-topbar">
+                        <span>TypingStudy - Lesson 1: Home Row Keys</span>
+                        <span style="color: #4ade80;">Status: Selesai</span>
+                    </div>
+                    <div class="mockup-content">
+                        <div style="font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; color: var(--primary);">Kemajuan Latihan Lesson 1:</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <div class="stat-val">96%</div>
+                                <div class="stat-lbl">Akurasi</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-val">18</div>
+                                <div class="stat-lbl">Kecepatan (WPM)</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-val">02:15</div>
+                                <div class="stat-lbl">Waktu Latihan</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 12px; font-size: 0.8rem; color: #64748b; text-align: center;">
+                            Karakter Terlatih: <code>a s d f j k l ; g h</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bukti 2 -->
+        <div class="deliverable-card">
+            <div class="deliverable-header">
+                <h4>Bukti Karya 2: Tangkapan Layar Modul Top Row Keys</h4>
+                <span class="deliverable-badge">Screenshot #2</span>
+            </div>
+            <div class="deliverable-body">
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">Menampilkan laporan hasil penyelesaian jangkauan baris atas (Q W E R T Y U I O P).</p>
+                
+                <div class="app-mockup">
+                    <div class="mockup-topbar">
+                        <span>TypingStudy - Lesson 2: Top Row Keys</span>
+                        <span style="color: #4ade80;">Status: Selesai</span>
+                    </div>
+                    <div class="mockup-content">
+                        <div style="font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; color: var(--primary);">Kemajuan Latihan Lesson 2:</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 100%; background: #3b82f6;"></div>
+                        </div>
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <div class="stat-val" style="color: #3b82f6;">93%</div>
+                                <div class="stat-lbl">Akurasi</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-val" style="color: #3b82f6;">22</div>
+                                <div class="stat-lbl">Kecepatan (WPM)</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-val" style="color: #3b82f6;">03:10</div>
+                                <div class="stat-lbl">Waktu Latihan</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 12px; font-size: 0.8rem; color: #64748b; text-align: center;">
+                            Karakter Terlatih: <code>q w e r t y u i o p</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bukti 3 -->
+        <div class="deliverable-card">
+            <div class="deliverable-header">
+                <h4>Bukti Karya 3: Tangkapan Layar Modul Bottom Row Keys</h4>
+                <span class="deliverable-badge">Screenshot #3</span>
+            </div>
+            <div class="deliverable-body">
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">Menampilkan laporan hasil penyelesaian jangkauan baris bawah (Z X C V B N M , . /).</p>
+                
+                <div class="app-mockup">
+                    <div class="mockup-topbar">
+                        <span>TypingStudy - Lesson 3: Bottom Row Keys</span>
+                        <span style="color: #4ade80;">Status: Selesai</span>
+                    </div>
+                    <div class="mockup-content">
+                        <div style="font-size: 0.9rem; font-weight: bold; margin-bottom: 5px; color: var(--primary);">Kemajuan Latihan Lesson 3:</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: 100%; background: #8b5cf6;"></div>
+                        </div>
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <div class="stat-val" style="color: #8b5cf6;">91%</div>
+                                <div class="stat-lbl">Akurasi</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-val" style="color: #8b5cf6;">20</div>
+                                <div class="stat-lbl">Kecepatan (WPM)</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-val" style="color: #8b5cf6;">03:45</div>
+                                <div class="stat-lbl">Waktu Latihan</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 12px; font-size: 0.8rem; color: #64748b; text-align: center;">
+                            Karakter Terlatih: <code>z x c v b n m , . /</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bukti 4 -->
+        <div class="deliverable-card">
+            <div class="deliverable-header">
+                <h4>Bukti Karya 4: Laporan Akurasi Ketik (Kata & Kalimat Singkat)</h4>
+                <span class="deliverable-badge">Screenshot #4</span>
+            </div>
+            <div class="deliverable-body">
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">Menampilkan ringkasan akurasi pengetikan kata penuh dan kalimat singkat.</p>
+                
+                <div class="app-mockup">
+                    <div class="mockup-topbar">
+                        <span>TypingStudy - Laporan Ketepatan & Akurasi Kalimat</span>
+                        <span style="color: #38bdf8;">Latihan Gabungan</span>
+                    </div>
+                    <div class="mockup-content">
+                        <div style="background: white; border: 1px dashed #cbd5e1; padding: 12px; border-radius: 6px; font-size: 0.85rem; color: #334155; margin-bottom: 15px;">
+                            <strong>Teks Latihan:</strong> <em>"saya sedang belajar mengetik sepuluh jari dengan posisi awal jari pada tombol rumah secara akurat dan tanpa melihat papan tombol"</em>
+                        </div>
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <div class="stat-val" style="color: #10b981;">95%</div>
+                                <div class="stat-lbl">Tingkat Akurasi</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-val" style="color: #ef4444;">2</div>
+                                <div class="stat-lbl">Karakter Salah</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-val" style="color: #3b82f6;">42</div>
+                                <div class="stat-lbl">Total Kata</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bukti 5 -->
+        <div class="deliverable-card">
+            <div class="deliverable-header">
+                <h4>Bukti Karya 5: Tangkapan Layar / Sertifikat Hasil Tes WPM</h4>
+                <span class="deliverable-badge">Screenshot #5</span>
+            </div>
+            <div class="deliverable-body">
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">Sertifikat digital / ringkasan skor akhir tes kecepatan ketik konstan.</p>
+                
+                <div class="cert-border">
+                    <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">TypingStudy.com Speed Certificate</div>
+                    <div class="cert-title">HASIL TES KECEPATAN MENGETIK</div>
+                    <p style="font-size: 0.9rem; color: #475569; margin: 10px 0;">Sertifikat ini mengonfirmasi capaian tes kecepatan mengetik atas nama:</p>
+                    <div style="font-size: 1.2rem; font-weight: bold; color: var(--primary); margin-bottom: 15px;">[ Nama Lengkap Siswa ]</div>
+                    
+                    <div style="display: flex; justify-content: center; gap: 30px; margin: 15px 0;">
+                        <div>
+                            <div style="font-size: 1.8rem; font-weight: bold; color: var(--accent);">32 WPM</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">KECEPATAN KETIK</div>
+                        </div>
+                        <div style="border-left: 1px solid #cbd5e1;"></div>
+                        <div>
+                            <div style="font-size: 1.8rem; font-weight: bold; color: var(--success);">94%</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">AKURASI AKHIR</div>
+                        </div>
+                    </div>
+                    <div class="cert-stamp">&check; LULUS - MEMENUHI SYARAT (&ge;90%)</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Lembar Pengumpulan Tugas Siswa -->
+    <div class="section-card">
+        <div class="section-title">
+            <div class="icon">7</div>
+            <h2>Lembar Pengumpulan Tugas Siswa & Verifikasi SIFORGAS</h2>
+        </div>
+
+        <!-- Form Identitas -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+            <div>
+                <label style="font-size: 0.85rem; font-weight: bold; color: var(--primary);">Nama Lengkap Siswa:</label>
+                <input type="text" id="siswa-nama" placeholder="Masukkan nama lengkap..." style="width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; margin-top: 4px;">
+            </div>
+            <div>
+                <label style="font-size: 0.85rem; font-weight: bold; color: var(--primary);">Kelas / Nomor Absen:</label>
+                <input type="text" id="siswa-kelas" placeholder="Contoh: X-Informatika 1 / 08" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; margin-top: 4px;">
+            </div>
+        </div>
+
+        <!-- 1. Checklist Kelengkapan Tugas -->
+        <div class="checklist-container">
+            <div class="checklist-title">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Daftar Periksa (Checklist) Kelengkapan Tangkapan Layar (Screenshot)
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Berikan tanda centang (&check;) pada setiap item di bawah ini jika Anda telah mengambil screenshot laporan tugas:</p>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="chk-item" onchange="checkAllChecklist()">
+                <span><strong>Item 1:</strong> Screenshot Progress Modul Home Row Keys (Akurasi &ge; 90%)</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="chk-item" onchange="checkAllChecklist()">
+                <span><strong>Item 2:</strong> Screenshot Progress Modul Top Row Keys (Akurasi &ge; 90%)</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="chk-item" onchange="checkAllChecklist()">
+                <span><strong>Item 3:</strong> Screenshot Progress Modul Bottom Row Keys (Akurasi &ge; 90%)</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="chk-item" onchange="checkAllChecklist()">
+                <span><strong>Item 4:</strong> Laporan Akurasi Ketik Kata & Kalimat Singkat (Akurasi &ge; 90%)</span>
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="chk-item" onchange="checkAllChecklist()">
+                <span><strong>Item 5:</strong> Screenshot / Sertifikat Digital Tes Kecepatan Mengetik (WPM)</span>
+            </label>
+        </div>
+
+        <!-- 2. Panduan Penamaan File Standard & Gambar Instruksi -->
+        <div style="margin-top: 25px; padding: 20px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;">
+            <h3 style="font-size: 1.05rem; color: var(--primary); margin-bottom: 8px;">Standar Penamaan File Bukti Karya</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+                Sebelum mengunggah file ke portal SIFORGAS, pastikan file dokumen/gambar laporan Anda telah diberi nama sesuai dengan instruksi standar dari guru seperti pada panduan gambar berikut:
+            </p>
+
+            <!-- Embedded Instruction Image -->
+            <img src="https://i.imgur.com/LxGRqXP.png" alt="Panduan Standar Penamaan File Bukti Karya" class="img-instruction">
+
+            <div style="background: #e0f2fe; border-left: 4px solid var(--secondary); padding: 12px; border-radius: 4px; font-size: 0.85rem; color: #0369a1; margin-top: 10px;">
+                <strong>Format Standar Penamaan File:</strong><br>
+                <code>[Informatika]_[TopikModul]_[NamaSiswa]_[Kelas].pdf</code> (atau format gambar sesuai petunjuk pada diagram di atas).
+            </div>
+        </div>
+
+        <!-- 3. Tata Cara Upload Tugas ke Portal SIFORGAS -->
+        <div style="margin-top: 25px;">
+            <h3 style="font-size: 1.05rem; color: var(--primary); margin-bottom: 12px;">Tata Cara Pengumpulan Tugas ke SIFORGAS:</h3>
+            <ol class="step-list">
+                <li>
+                    <strong>Lengkapi Tangkapan Layar:</strong> Pastikan ke-5 tugas telah diselesaikan dan di-screenshot sesuai target kelulusan akurasi minimal 90%.
+                </li>
+                <li>
+                </li>
+				<li>
+					<strong>NAMA FILE WAJIB</strong> disesuaikan dengan contoh gambar standar penamaan di atas.
+				</li>                
+				<li>
+                    <strong>Centang Seluruh Checklist:</strong> Berikan tanda centang pada ke-5 kotak periksa pada form checklist di atas sampai status terverifikasi.
+                </li>
+                <li>
+                    <strong>Akses Portal SIFORGAS:</strong> Klik tombol link portal SIFORGAS di bawah ini untuk membuka halaman utama formulir pengumpulan tugas.
+                </li>
+                <li>
+                    <strong>Upload & Kirim:</strong> Pilih mata pelajaran Informatika, isi data diri dengan benar, unggah file Bukti Karya yang sudah dinamai standar, lalu tekan tombol <strong>Kirim / Submit</strong>.
+                </li>
+            </ol>
+        </div>
+
+        <!-- 4. Tombol Arahkan ke Form SIFORGAS -->
+        <div class="siforgas-box">
+            <h3 style="font-size: 1.2rem; font-weight: bold; margin-bottom: 8px;">Portal Pengumpulan Tugas (SIFORGAS)</h3>
+            <p id="siforgas-status-msg" style="font-size: 0.88rem; color: #cbd5e1;">Silakan centang seluruh ke-5 item checklist di atas terlebih dahulu untuk mengaktifkan tombol pengiriman tugas.</p>
+            
+            <a href="https://sites.google.com/guru.smk.belajar.id/lms-merdeka-belajar/portal-utama/siforgas" 
+               target="_blank" 
+               id="siforgas-link" 
+               class="siforgas-btn disabled">
+               &rarr; Buka Form Pengumpulan SIFORGAS
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Modul Pembelajaran Informatika - Kurikulum Merdeka / Pembiasaan Mengetik 10 Jari (*Touch Typing*)</p>
+        <p style="margin-top: 5px; font-size: 0.8rem;">Dibuat untuk bahan ajar siswa & panduan praktik penilaian guru.</p>
+    </footer>
+
+</div>
+
+<script>
+    function checkAllChecklist() {
+        const checkboxes = document.querySelectorAll('.chk-item');
+        const siforgasBtn = document.getElementById('siforgas-link');
+        const statusMsg = document.getElementById('siforgas-status-msg');
+        
+        let allChecked = true;
+        checkboxes.forEach(chk => {
+            if (!chk.checked) {
+                allChecked = false;
+            }
+        });
+
+        if (allChecked) {
+            siforgasBtn.classList.remove('disabled');
+            siforgasBtn.style.background = '#10b981';
+            siforgasBtn.innerHTML = '&check; Klik Disini untuk Kirim Tugas ke SIFORGAS &rarr;';
+            statusMsg.innerHTML = '<span style="color: #4ade80; font-weight: bold;">&check; Seluruh checklist telah terisi lengkap! Silakan klik tombol di bawah untuk menuju portal pengumpulan SIFORGAS.</span>';
+        } else {
+            siforgasBtn.classList.add('disabled');
+            siforgasBtn.style.background = 'var(--accent)';
+            siforgasBtn.innerHTML = '&rarr; Buka Form Pengumpulan SIFORGAS';
+            statusMsg.innerHTML = 'Silakan centang seluruh ke-5 item checklist di atas terlebih dahulu untuk mengaktifkan tombol pengiriman tugas.';
+        }
+    }
+</script>
+
+</body>
+</html>
